@@ -1,0 +1,10 @@
+table,rows,columns,memory_mb
+orders,99441,8,55.5
+customers,99441,5,27.9
+order_items,112650,7,37.7
+payments,103886,5,17.0
+reviews,99224,7,41.0
+products,32951,9,6.6
+sellers,3095,4,0.6
+geolocation,1000163,5,135.7
+category_translation,71,2,0.0

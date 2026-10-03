@@ -1,0 +1,10 @@
+table,full_row_duplicates,expected_key,duplicate_key_rows
+orders,0,order_id,0.0
+customers,0,customer_id,0.0
+order_items,0,"order_id, order_item_id",0.0
+payments,0,"order_id, payment_sequential",0.0
+reviews,0,review_id,814.0
+products,0,product_id,0.0
+sellers,0,seller_id,0.0
+geolocation,261831,(none),
+category_translation,0,product_category_name,0.0

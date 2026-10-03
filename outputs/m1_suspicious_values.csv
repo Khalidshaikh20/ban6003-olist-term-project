@@ -1,0 +1,14 @@
+check,count
+Status 'delivered' but no customer delivery date,8
+Has customer delivery date but status is not 'delivered',6
+Approved before purchase,0
+Handed to carrier before purchase,166
+Delivered to customer before handed to carrier,23
+Payment type 'not_defined',3
+Payment installments = 0,2
+Payment value = 0,9
+Item price <= 0,0
+Item freight value = 0,383
+Product weight = 0 g,4
+Product categories with no English translation,2
+Geolocation points outside Brazil's bounding box,42
