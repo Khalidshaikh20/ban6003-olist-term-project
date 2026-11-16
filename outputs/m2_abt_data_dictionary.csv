@@ -1,0 +1,65 @@
+column,dtype,role,missing_pct
+order_id,str,id,0.0
+customer_id,str,id,0.0
+customer_unique_id,str,id,0.0
+main_seller_id,str,id,0.78
+order_status,str,status (descriptive only),0.0
+order_purchase_timestamp,datetime64[us],predictor (purchase time),0.0
+purchase_year,int32,predictor (purchase time),0.0
+purchase_month,int32,predictor (purchase time),0.0
+purchase_yearmonth,str,predictor (purchase time),0.0
+purchase_dayofweek,str,predictor (purchase time),0.0
+purchase_hour,int32,predictor (purchase time),0.0
+order_estimated_delivery_date,datetime64[us],predictor (purchase time),0.0
+estimated_delivery_days,float64,predictor (purchase time),0.0
+order_approved_at,datetime64[us],early post-purchase (use with care),0.16
+approval_hours,float64,early post-purchase (use with care),0.16
+customer_zip_code_prefix,str,predictor (purchase time),0.0
+customer_city,str,predictor (purchase time),0.0
+customer_state,str,predictor (purchase time),0.0
+customer_lat,float64,predictor (purchase time),0.28
+customer_lng,float64,predictor (purchase time),0.28
+has_items,bool,predictor (purchase time),0.0
+n_items,int64,predictor (purchase time),0.0
+n_distinct_products,float64,predictor (purchase time),0.78
+n_distinct_sellers,float64,predictor (purchase time),0.78
+n_distinct_categories,float64,predictor (purchase time),0.78
+main_product_category,str,predictor (purchase time),0.78
+total_price,float64,predictor (purchase time),0.78
+total_freight,float64,predictor (purchase time),0.78
+freight_ratio,float64,predictor (purchase time),0.78
+has_free_freight,boolean,predictor (purchase time),0.78
+max_item_price,float64,predictor (purchase time),0.78
+total_weight_g,float64,predictor (purchase time),0.78
+total_volume_cm3,float64,predictor (purchase time),0.78
+any_weight_imputed,boolean,quality flag,0.78
+shipping_limit_date,datetime64[us],predictor (purchase time),0.78
+handling_days_allowed,float64,predictor (purchase time),0.78
+seller_zip_code_prefix,str,predictor (purchase time),0.78
+seller_city,str,predictor (purchase time),0.78
+seller_state,str,predictor (purchase time),0.78
+seller_lat,float64,predictor (purchase time),1.0
+seller_lng,float64,predictor (purchase time),1.0
+same_state,boolean,predictor (purchase time),0.78
+distance_km,float64,predictor (purchase time),1.27
+total_payment,float64,predictor (purchase time),0.0
+n_payment_records,float64,predictor (purchase time),0.0
+n_payment_types,float64,predictor (purchase time),0.0
+max_installments,float64,predictor (purchase time),0.0
+main_payment_type,str,predictor (purchase time),0.0
+used_voucher,boolean,predictor (purchase time),0.0
+payment_gap,float64,predictor (purchase time),0.78
+is_delivered,bool,quality flag,0.0
+flag_delivered_no_date,bool,quality flag,0.0
+flag_delivered_before_carrier,bool,quality flag,0.0
+flag_approved_before_purchase,bool,quality flag,0.0
+in_model_sample,bool,quality flag,0.0
+order_delivered_carrier_date,datetime64[us],post-purchase outcome (leakage),1.79
+order_delivered_customer_date,datetime64[us],post-purchase outcome (leakage),2.98
+delivery_days,float64,post-purchase outcome (leakage),3.01
+delay_days,float64,post-purchase outcome (leakage),3.01
+review_score,float64,secondary outcome (leakage),0.77
+low_review,boolean,secondary outcome (leakage),0.77
+has_comment,boolean,secondary outcome (leakage),0.77
+n_reviews_for_order,float64,secondary outcome (leakage),0.77
+is_late,Int64,TARGET,3.01

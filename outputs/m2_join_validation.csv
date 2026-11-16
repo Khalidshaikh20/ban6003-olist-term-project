@@ -1,0 +1,7 @@
+step,rows_before,rows_after,row_count_unchanged,duplicate_keys_after
+1. orders + customers (customer_id),99441,99441,True,0
+2. + items_agg (order_id),99441,99441,True,0
+3. + pay_agg (order_id),99441,99441,True,0
+4. + reviews_agg (order_id),99441,99441,True,0
+5. + customer geolocation (zip prefix),99441,99441,True,0
+6. + seller geolocation (zip prefix),99441,99441,True,0

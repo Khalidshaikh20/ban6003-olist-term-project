@@ -1,0 +1,8 @@
+check,value,passed
+ABT rows equal raw orders rows,"99,441 vs 99,441",True
+order_id is unique in ABT,0,True
+No missing order_id,0,True
+Every order has customer info,0,True
+is_late defined for all model-sample rows,0,True
+is_late missing for all non-model rows,0,True
+Total price matches raw item total,0.0,True

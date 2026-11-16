@@ -1,0 +1,6 @@
+table_name,n_rows,n_distinct_order_id
+orders (raw),99441,99441
+order_items (raw),112650,98666
+payments (raw),103886,99440
+reviews (raw),99224,98673
+ABT (final),99441,99441
