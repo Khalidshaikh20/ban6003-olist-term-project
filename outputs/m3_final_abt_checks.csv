@@ -1,0 +1,9 @@
+check,value,passed
+"Row count equals raw orders (99,441)","99,441",True
+Duplicate order_id values,0,True
+Missing order_id values,0,True
+Fully duplicated rows,0,True
+Target defined for every model-sample row,0,True
+Target only takes values 0/1,"[0, 1]",True
+Every model-sample order has item rows,0,True
+No negative prices or freight,0,True

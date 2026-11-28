@@ -1,0 +1,5 @@
+flag_top_pct,orders_flagged,precision_late_pct,recall_late_pct,lift_vs_random
+5,964,33.3,24.6,4.91
+10,1929,26.9,39.6,3.96
+20,3858,20.2,59.5,2.98
+30,5787,16.3,72.1,2.4

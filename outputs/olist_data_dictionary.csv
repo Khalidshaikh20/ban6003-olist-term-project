@@ -1,0 +1,44 @@
+column_name,data_type,description,source_table,transformation_derivation,role,missing_pct,notes_concerns
+order_id,str,Unique order identifier; primary key of the ABT (one row per order).,orders,None (key).,identifier,0.0,Unique and never missing (checked in Section 3).
+customer_unique_id,str,Identifier of the real customer (same person across orders).,customers,Joined on customer_id.,identifier,0.0,About 3% of customers have more than one order; not used as a model input.
+main_seller_id,str,Seller with the largest share of item value in the order.,order_items,Per order: seller with max summed item price.,identifier,0.78,Orders with several sellers are simplified to one seller. Missing for orders with no items.
+order_status,str,"Final order status (delivered, shipped, canceled, ...).",orders,Trimmed and lower-cased.,descriptive only,0.0,Known only after the order is processed; never a model input.
+order_purchase_timestamp,datetime64[us],Date and time the customer placed the order.,orders,Converted to datetime.,time reference,0.0,Used for the out-of-time split; not used directly as a feature.
+order_estimated_delivery_date,datetime64[us],Delivery date promised to the customer at checkout.,orders,"Converted to datetime (no time part, always midnight).",time reference,0.0,"Shown at purchase, so not leakage."
+purchase_year,int64,Year of purchase.,orders,Year of order_purchase_timestamp.,descriptive only,0.0,Excluded from the model: would not generalize to future years.
+purchase_month,int64,Month of purchase (1-12).,orders,Month of order_purchase_timestamp.,feature,0.0,"Captures seasonality (e.g., November Black Friday). Only ~2 years of data, so seasonal effects are partly one-off events."
+purchase_dayofweek,str,Day of week of purchase.,orders,Day name of order_purchase_timestamp.,feature,0.0,
+purchase_hour,int64,Hour of day of purchase (0-23).,orders,Hour of order_purchase_timestamp.,feature,0.0,
+estimated_delivery_days,float64,Length of the promised delivery window in days.,orders,(estimated delivery date - purchase timestamp) in days.,feature,0.0,"A longer promise gives more buffer, so it is expected to lower late risk."
+approval_hours,float64,Hours between purchase and payment approval.,orders,(order_approved_at - purchase timestamp) in hours.,excluded (post-purchase),0.16,Known only after approval (hours to days later); excluded from the at-checkout model to keep it strict.
+customer_state,str,Brazilian state of the customer (2-letter code).,customers,"Trimmed, upper-cased.",feature,0.0,Fairness concern: regional differences could lead to treating customers in some states worse.
+seller_state,str,State of the main seller.,sellers,"Trimmed, upper-cased; from main seller.",feature,0.78,Missing for orders with no items.
+same_state,boolean,True if customer and main seller are in the same state.,customers + sellers,customer_state == seller_state.,feature,0.78,
+distance_km,float64,Great-circle distance between customer and main seller zip prefixes.,geolocation + customers + sellers,"Median lat/lng per zip prefix, then haversine distance.",feature,1.27,"About 1% missing (zip prefix not in geolocation); median-imputed in the model. Zip-level, so approximate."
+has_items,bool,True if the order has at least one item row.,order_items,order_id present in order_items.,quality flag,0.0,False for 775 orders (mostly unavailable/canceled).
+n_items,int64,Number of item lines in the order.,order_items,Count of rows per order_id (0 if none).,feature,0.0,
+n_distinct_products,float64,Number of different products in the order.,order_items,Distinct product_id per order.,feature,0.78,
+n_distinct_sellers,float64,Number of different sellers in the order.,order_items,Distinct seller_id per order.,feature,0.78,Multi-seller orders may be harder to deliver on time.
+n_distinct_categories,float64,Number of different product categories in the order.,order_items + products,Distinct category per order.,not used (redundant),0.78,Almost always 1; kept for description.
+main_product_category,str,English category of the highest-value item.,products + category translation,Translated; missing category set to 'unknown'.,feature,0.78,74 categories; rare ones are grouped as 'infrequent' by the encoder.
+total_price,float64,Sum of item prices in the order (R$).,order_items,Sum of price per order.,feature,0.78,Right-skewed (a few very expensive orders).
+max_item_price,float64,Price of the most expensive item (R$).,order_items,Max of price per order.,feature,0.78,Correlated with total_price.
+total_freight,float64,Sum of freight charges in the order (R$).,order_items,Sum of freight_value per order.,feature,0.78,"Freight reflects distance and size, so it partly overlaps with distance_km and weight."
+freight_ratio,float64,Freight as a share of item value.,order_items,total_freight / total_price.,feature,0.78,Extreme for very cheap items (max above 20).
+has_free_freight,boolean,True if total freight is zero.,order_items,total_freight == 0.,feature,0.78,Rare (<1% of orders).
+total_weight_g,float64,Total product weight in the order (grams).,order_items + products,Sum of product weight per item line.,feature,0.78,Missing/zero weights were imputed with category medians in Milestone 2.
+total_volume_cm3,float64,Total product volume in the order (cm3).,order_items + products,Sum of length x height x width per item line.,feature,0.78,Imputed the same way as weight.
+any_weight_imputed,boolean,True if any product weight/size in the order was imputed.,products,Any imputed flag in the order.,quality flag,0.78,Rare; used only to check data quality.
+handling_days_allowed,float64,Days the seller is given to hand the order to the carrier.,order_items,"(shipping_limit_date - purchase timestamp) in days, earliest item.",feature,0.78,"Set when the order is placed/approved. A few extreme values (max above 1,000 days) look like data errors."
+total_payment,float64,Total amount paid for the order (R$).,order_payments,Sum of payment_value per order.,not used (redundant),0.0,Almost equal to total_price + total_freight.
+main_payment_type,str,"Payment type with the largest amount (credit_card, boleto, voucher, debit_card).",order_payments,Per order: type with max summed value; 'not_defined' recoded to 'unknown'.,feature,0.0,"Boleto (bank slip) payments need extra days to clear, which can shift timing."
+n_payment_types,float64,Number of different payment types used.,order_payments,Distinct payment_type per order.,feature,0.0,
+max_installments,float64,Largest number of installments used.,order_payments,Max payment_installments per order (0 recoded to 1).,feature,0.0,
+used_voucher,boolean,True if any voucher payment was used.,order_payments,Any payment_type == voucher.,feature,0.0,One order has no payment record (missing).
+payment_gap,float64,"Total payment minus (items + freight), in R$.",order_payments + order_items,total_payment - total_price - total_freight.,feature,0.78,Mostly zero; non-zero values reflect installment interest or vouchers.
+in_model_sample,bool,True for valid delivered orders where the target is defined.,orders,"status == delivered, delivery date present, no impossible date order.",sample flag,0.0,"96,447 orders. Other rows are kept for description only."
+delivery_days,float64,Days from purchase to delivery to the customer.,orders,(delivered customer date - purchase timestamp) in days.,excluded (LEAKAGE),3.01,Known only after delivery. Never a model input.
+delay_days,float64,Days delivered after (+) or before (-) the promised date.,orders,"Delivered calendar date - estimated date, in days.",excluded (LEAKAGE),3.01,"The target is defined from this column, so it must never be a feature."
+review_score,float64,"Customer review score (1-5 stars), latest review per order.",order_reviews,Latest review_answer_timestamp kept per order.,outcome (Part B),0.77,"Written after delivery, so it is leakage for predicting is_late. Missing for <1% of orders."
+low_review,boolean,True if review_score is 1 or 2.,order_reviews,review_score <= 2.,outcome (Part B),0.77,Leakage for is_late.
+is_late,Int64,"TARGET: 1 if delivered after the estimated delivery date, 0 otherwise.",orders,delivered calendar date > estimated delivery date (calendar-date comparison).,TARGET,3.01,Only defined when in_model_sample is True. Imbalanced (about 6.8% late).
