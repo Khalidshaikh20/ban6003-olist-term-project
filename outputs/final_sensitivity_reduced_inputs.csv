@@ -1,0 +1,5 @@
+model,accuracy,precision_late,recall_late,f1_late,roc_auc,pr_auc
+Logistic regression,0.671,0.123,0.627,0.205,0.714,0.159
+Gradient boosting,0.76,0.174,0.679,0.277,0.797,0.256
+Logistic regression (reduced inputs),0.669,0.122,0.624,0.204,0.709,0.154
+Gradient boosting (reduced inputs),0.764,0.176,0.671,0.278,0.795,0.253
